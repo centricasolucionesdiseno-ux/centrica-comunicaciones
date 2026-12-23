@@ -1,0 +1,35 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap');
+:root{--blue:#0E58A9;--navy:#163A73;--ink:#334155;--muted:#64748b}
+*{box-sizing:border-box}
+body{font-family:Inter,Arial,sans-serif;background:#f0f2f5;color:var(--ink);margin:0;min-height:100vh;padding:48px 20px}
+a{color:inherit}
+.main-card,.container{width:100%;max-width:850px;margin:0 auto;background:#fff;border-radius:12px;padding:36px;box-shadow:0 4px 20px rgba(0,0,0,.05)}
+.main-card{text-align:center;max-width:750px}
+.logo{max-width:260px;width:70%;height:auto;margin:0 auto 24px}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;color:var(--navy)}
+.main-card h1{font-size:1.45rem;letter-spacing:1px;margin:12px 0 28px}
+.intro{color:#64748b;line-height:1.65;margin:0 auto 26px;max-width:620px}
+.button-container{display:flex;flex-direction:column;gap:10px}
+.section-label{font-size:11px;font-weight:700;letter-spacing:.12em;color:#8a9bbf;text-transform:uppercase;text-align:left;margin:18px 0 5px}
+.choice-button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:16px 20px;border:1.5px solid #d0daf0;border-radius:8px;text-decoration:none;background:#fff;transition:.2s}
+.choice-button:hover{transform:translateY(-2px);background:#eef3fb;border-color:var(--blue);box-shadow:0 4px 16px rgba(14,88,169,.12)}
+.button-text{font:700 .83rem Montserrat,sans-serif;letter-spacing:.4px;color:var(--navy)}
+.email-num{font:700 11px Montserrat,sans-serif;color:var(--blue);background:#e6f1fb;border-radius:4px;padding:4px 8px}
+.back-button{display:inline-block;color:#124a99;text-decoration:none;font-weight:600;margin-bottom:18px}
+.back-button:hover{text-decoration:underline}
+.container{max-width:1100px}
+.page-heading{text-align:center;margin:0 0 8px}
+.page-subtitle{text-align:center;color:#64748b;margin:0 0 24px;line-height:1.6}
+.preview-wrap{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:22px;margin-top:26px;overflow:auto}
+.preview-label{font:700 11px Montserrat,sans-serif;letter-spacing:.1em;color:#94a3b8;margin:0 0 10px}
+.email-frame{width:650px;max-width:100%;margin:0 auto;background:#fff}
+.action-row{text-align:center;margin:24px 0 6px}
+.action-button{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:14px 30px;font:600 1rem Montserrat,sans-serif;cursor:pointer;transition:.2s}
+.action-button:hover{background:#0d3a7a;transform:translateY(-2px)}
+.action-button.copied{background:#4da42f}
+.copy-message{position:fixed;bottom:24px;right:24px;background:#287a43;color:#fff;padding:12px 18px;border-radius:8px;font-size:.9rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s;box-shadow:0 2px 10px #0002}
+.copy-message.show{opacity:1}
+.note{font-size:.85rem;color:#64748b;line-height:1.6;text-align:center;margin-top:18px}
+@media(max-width:650px){body{padding:20px 12px}.main-card,.container{padding:22px 16px}.preview-wrap{padding:10px}.action-button{width:100%}}
