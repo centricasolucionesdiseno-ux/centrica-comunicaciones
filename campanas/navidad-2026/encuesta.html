@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Encuesta Navidad 2026 | Céntrica</title>
+<link rel="stylesheet" href="../../css/estilos.css">
+<style>
+.choice-button{cursor:pointer;font:inherit}
+.choice-button[aria-pressed="true"]{background:#eef3fb;border-color:var(--blue)}
+video{display:block;width:100%;max-height:70vh;margin-top:24px;border-radius:8px;background:#000}
+</style>
+</head>
+<body>
+<main class="main-card">
+  <a class="back-button" href="index.html">← Volver a la campaña</a>
+  <h1>¿Qué quieres recibir hoy?</h1>
+  <p class="intro">Elige una opción para ver tu video.</p>
+  <div class="button-container">
+    <button type="button" class="choice-button" aria-pressed="false" data-video="assets/video-deseo.mp4"><span class="button-text">UN DESEO</span><span class="email-num">▶</span></button>
+    <button type="button" class="choice-button" aria-pressed="false" data-video="assets/video-gracias.mp4"><span class="button-text">UN GRACIAS</span><span class="email-num">▶</span></button>
+  </div>
+  <video id="video" controls playsinline preload="none" hidden></video>
+  <p id="error" class="note" role="alert" hidden>No pudimos cargar el video. Inténtalo de nuevo más tarde.</p>
+</main>
+<script>
+const video = document.getElementById('video');
+const error = document.getElementById('error');
+const buttons = document.querySelectorAll('[data-video]');
+video.addEventListener('error', () => { video.hidden = true; error.hidden = false; });
+buttons.forEach(button => button.addEventListener('click', () => {
+  buttons.forEach(b => b.setAttribute('aria-pressed', b === button));
+  error.hidden = true;
+  video.hidden = false;
+  video.src = button.dataset.video;
+  video.play().catch(() => {}); // si el navegador bloquea la reproducción, quedan los controles
+}));
+</script>
+</body>
+</html>
